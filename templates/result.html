@@ -53,29 +53,33 @@
 
     <section class="result-grid">
 
-        <div class="result-card">
-            <h2>Matched Skills</h2>
 
-            {% for skill in matched %}
-                <span class="skill-tag green">
-                    {{ skill }}
-                </span>
-            {% else %}
-                <p>No matched skills found.</p>
-            {% endfor %}
-        </div>
+<div class="result-card">
+    <h2>Matched Skills</h2>
 
-       <div class="result-card">
+    <div class="skills-container">
+        {% for skill in matched %}
+            {{ skill | title }}{% if not loop.last %}, {% endif %}
+        {% else %}
+            <p>No matched skills found.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<div class="result-card">
     <h2>Missing Skills</h2>
 
-    {% for skill in missing %}
-        <span class="skill-tag red">
-            {{ skill }}{{ "," if not loop.last else "" }}
-        </span>
-    {% else %}
-        <p>No missing skills found.</p>
-    {% endfor %}
-       </div>
+    <div class="skills-container">
+        {% for skill in missing %}
+            {{ skill | title }}{% if not loop.last %}, {% endif %}
+        {% else %}
+            <p>No missing skills found.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
 
     </section>
 

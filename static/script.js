@@ -1,3 +1,4 @@
+
 const form = document.getElementById("resumeForm");
 
 if (form) {
@@ -35,4 +36,3 @@ if (form) {
     });
 
 }
-

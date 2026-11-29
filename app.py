@@ -130,10 +130,6 @@ def file_too_large(error):
         error="File is too large. Maximum size is 5 MB."
     ), 413
 
-
-if __name__ == "__main__":
-    app.run(debug=True)
-
 @app.route("/download-report", methods=["POST"])
 def download_report():
 
@@ -233,3 +229,6 @@ def download_report():
         download_name="Resume_Analysis_Report.pdf",
         mimetype="application/pdf"
     )
+
+if __name__ == "__main__":
+    app.run(debug=True)
