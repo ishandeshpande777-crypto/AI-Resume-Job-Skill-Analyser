@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AI Resume Analysis Dashboard</title>
 
@@ -53,33 +52,29 @@
 
     <section class="result-grid">
 
+        <div class="result-card">
+            <h2>Matched Skills</h2>
 
-<div class="result-card">
-    <h2>Matched Skills</h2>
+            <div class="skills-container">
+                {% for skill in matched %}
+                    {{ skill | title }}{% if not loop.last %}, {% endif %}
+                {% else %}
+                    <p>No matched skills found.</p>
+                {% endfor %}
+            </div>
+        </div>
 
-    <div class="skills-container">
-        {% for skill in matched %}
-            {{ skill | title }}{% if not loop.last %}, {% endif %}
-        {% else %}
-            <p>No matched skills found.</p>
-        {% endfor %}
-    </div>
+        <div class="result-card">
+            <h2>Missing Skills</h2>
 
-</div>
-
-<div class="result-card">
-    <h2>Missing Skills</h2>
-
-    <div class="skills-container">
-        {% for skill in missing %}
-            {{ skill | title }}{% if not loop.last %}, {% endif %}
-        {% else %}
-            <p>No missing skills found.</p>
-        {% endfor %}
-    </div>
-
-</div>
-
+            <div class="skills-container">
+                {% for skill in missing %}
+                    {{ skill | title }}{% if not loop.last %}, {% endif %}
+                {% else %}
+                    <p>No missing skills found.</p>
+                {% endfor %}
+            </div>
+        </div>
 
     </section>
 
@@ -94,49 +89,46 @@
             <p>No recognized skills found.</p>
         {% endfor %}
     </section>
-    
-    
-<section class="result-card">
-    <h2>Resume Section Analysis</h2>
 
-    <p>Check whether your resume includes important sections.</p>
+    <section class="result-card">
+        <h2>Resume Section Analysis</h2>
 
-    {% for section, found in resume_sections.items() %}
-        <p>
-            {% if found %}
-                <span class="skill-tag green">✓ Present</span>
-            {% else %}
-                <span class="skill-tag red">✗ Missing</span>
-            {% endif %}
+        <p>Check whether your resume includes important sections.</p>
 
-            <strong>{{ section }}</strong>
-        </p>
-    {% endfor %}
-</section>
+        {% for section, found in resume_sections.items() %}
+            <p>
+                {% if found %}
+                    <span class="skill-tag green">✓ Present</span>
+                {% else %}
+                    <span class="skill-tag red">✗ Missing</span>
+                {% endif %}
 
+                <strong>{{ section }}</strong>
+            </p>
+        {% endfor %}
+    </section>
 
-<section class="score-card">
+    <section class="score-card">
 
-    <h2>Resume Quality Indicator</h2>
+        <h2>Resume Quality Indicator</h2>
 
-    <div class="score">
-        {{ resume_quality }}%
-    </div>
-
-    <div class="progress">
-        <div class="progress-fill"
-               data-width="{{ resume_quality }}">
+        <div class="score">
+            {{ resume_quality }}%
         </div>
-    </div>
 
-    <h3>Improvement Suggestions</h3>
+        <div class="progress">
+            <div class="progress-fill"
+                 data-width="{{ resume_quality }}">
+            </div>
+        </div>
 
-    {% for suggestion in quality_suggestions %}
-        <p>💡 {{ suggestion }}</p>
-    {% endfor %}
+        <h3>Improvement Suggestions</h3>
 
-</section>
+        {% for suggestion in quality_suggestions %}
+            <p>💡 {{ suggestion }}</p>
+        {% endfor %}
 
+    </section>
 
     <section class="recommendation-card">
         <h2>AI Skill Recommendations</h2>
@@ -154,10 +146,89 @@
         Neither score guarantees job suitability.
     </p>
 
-    <a href="/" class="back-button">
-        Analyse Another Resume
+<!-- SHARE AND SAVE ANALYSIS SECTION -->
+
+<section class="result-card sharing-section">
+
+    <h2>Share or Save Your Analysis</h2>
+
+    <p class="sharing-description">
+        Choose how you want to save or share your resume analysis.
+    </p>
+
+    <!-- PRIMARY ACTION: DOWNLOAD PDF -->
+
+    <form action="/download-report"
+          method="POST"
+          class="download-form">
+
+        <input type="hidden" name="score"
+               value="{{ score }}">
+
+        <input type="hidden" name="ai_similarity"
+               value="{{ ai_similarity }}">
+
+        <input type="hidden" name="quality_score"
+               value="{{ resume_quality }}">
+
+        <input type="hidden" name="matched"
+               value="{{ matched | join(', ') }}">
+
+        <input type="hidden" name="missing"
+               value="{{ missing | join(', ') }}">
+
+        <button type="submit" class="download-btn">
+            📥 Download Analysis Report
+        </button>
+
+    </form>
+
+    <!-- SHAREABLE SUMMARY DATA -->
+
+    <div id="shareSummary" hidden>
+AI RESUME JOB SKILL ANALYSIS
+
+Skill Match: {{ score }}%
+AI Text Similarity: {{ ai_similarity }}%
+Resume Quality: {{ resume_quality }}%
+
+Matched Skills: {{ matched | join(', ') if matched else 'None' }}
+
+Missing Skills: {{ missing | join(', ') if missing else 'None' }}
+
+Skills Identified in Resume: {{ resume_skills | join(', ') if resume_skills else 'None' }}
+
+Generated using AI Resume–Job Skill Analyzer.
+    </div>
+
+    <!-- SECONDARY ACTIONS -->
+
+    <div class="sharing-buttons">
+
+        <button type="button"
+                id="shareBtn"
+                class="share-action-btn">
+            🔗 Share Analysis
+        </button>
+
+        <button type="button"
+                id="copyBtn"
+                class="share-action-btn">
+            📋 Copy Result Summary
+        </button>
+
+    </div>
+
+</section>
+
+
+    <div class="analyze-again-container">
+
+    <a href="/" class="analyze-again-btn">
+        ↻ Analyse Another Resume
     </a>
 
+</div>
 </main>
 
 <footer>
@@ -166,33 +237,16 @@
 
 <script>
     document.querySelectorAll(".progress-fill[data-width]").forEach(function (bar) {
-        const width = Math.max(0, Math.min(100, Number(bar.dataset.width) || 0));
+        const width = Math.max(
+            0,
+            Math.min(100, Number(bar.dataset.width) || 0)
+        );
+
         bar.style.width = width + "%";
     });
 </script>
 
-<form action="/download-report" method="POST">
-
-    <input type="hidden" name="score"
-           value="{{ score }}">
-
-    <input type="hidden" name="ai_similarity"
-           value="{{ ai_similarity }}">
-
-    <input type="hidden" name="quality_score"
-           value="{{ quality_score }}">
-
-    <input type="hidden" name="matched"
-           value="{{ matched | join(', ') }}">
-
-    <input type="hidden" name="missing"
-           value="{{ missing | join(', ') }}">
-
-    <button type="submit" class="download-btn">
-        📥 Download Analysis Report
-    </button>
-
-</form>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>

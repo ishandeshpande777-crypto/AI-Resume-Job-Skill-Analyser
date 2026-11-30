@@ -473,3 +473,200 @@ footer {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
 }
+
+
+/* ==================================
+   ANALYSIS SHARING SECTION
+================================== */
+
+.sharing-section {
+    margin-top: 25px;
+}
+
+.sharing-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.sharing-buttons button {
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.sharing-buttons button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.sharing-section form {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+
+    .sharing-buttons {
+        flex-direction: column;
+    }
+
+    .sharing-buttons button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   SHARE AND SAVE ANALYSIS SECTION
+========================================= */
+
+.sharing-section {
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.sharing-description {
+    margin-bottom: 25px;
+    color: #b9c5df;
+    line-height: 1.6;
+}
+
+/* PDF DOWNLOAD - PRIMARY BUTTON */
+
+.download-form {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 35px;
+}
+
+.download-btn {
+    width: 100%;
+    max-width: 440px;
+    padding: 17px 22px;
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        110deg,
+        #7538ed,
+        #2860eb
+    );
+
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(90, 65, 240, 0.3);
+}
+
+/* SHARE AND COPY BUTTONS */
+
+.sharing-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.share-action-btn {
+    width: 100%;
+    padding: 16px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+
+    background: #202d46;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.share-action-btn:hover {
+    background: linear-gradient(
+        110deg,
+        #7538ed,
+        #2860eb
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(80, 70, 220, 0.2);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 600px) {
+
+    .sharing-section {
+        padding: 20px;
+    }
+
+    .sharing-buttons {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .download-btn,
+    .share-action-btn {
+        max-width: 100%;
+        font-size: 15px;
+        padding: 15px;
+    }
+
+}
+
+
+/* ANALYSE ANOTHER RESUME BUTTON */
+
+.analyze-again-container {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.analyze-again-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 28px;
+
+    background: linear-gradient(
+        110deg,
+        #7538ed,
+        #2860eb
+    );
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 12px;
+    border: none;
+
+    box-shadow: 0 6px 18px rgba(80, 70, 220, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.analyze-again-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 22px rgba(90, 65, 240, 0.35);
+}
