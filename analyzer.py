@@ -1,48 +1,254 @@
 
 import re
 
-SKILLS_DATABASE = [
-    "python",
-    "java",
-    "c++",
-    "c",
-    "sql",
-    "html",
-    "css",
-    "javascript",
-    "react",
-    "node.js",
-    "flask",
-    "django",
-    "machine learning",
-    "deep learning",
-    "artificial intelligence",
-    "data science",
-    "data analysis",
-    "excel",
-    "power bi",
-    "tableau",
-    "mongodb",
-    "mysql",
-    "git",
-    "github",
-    "communication",
-    "teamwork",
-    "problem solving",
-    "leadership",
-    "project management"
-]
+# =====================================================
+# EXPANDED ENGINEERING SKILLS DATABASE
+# =====================================================
 
+SKILL_CATEGORIES = {
+
+    "Programming Languages": [
+        "python", "java", "c", "c++", "c#", "javascript",
+        "typescript", "php", "ruby", "go", "rust", "kotlin",
+        "swift", "r", "matlab", "scala", "perl", "bash",
+        "powershell", "dart"
+    ],
+
+    "Computer Science and Software Development": [
+        "data structures", "algorithms", "object oriented programming",
+        "oops", "operating systems", "computer networks", "dbms",
+        "database management system", "software engineering",
+        "software development", "web development", "api development",
+        "rest api", "microservices", "cloud computing",
+        "cybersecurity", "ethical hacking", "computer architecture",
+        "compiler design", "distributed systems", "linux",
+        "windows", "debugging", "unit testing", "software testing"
+    ],
+
+    "Artificial Intelligence and Machine Learning": [
+        "artificial intelligence", "machine learning", "deep learning",
+        "natural language processing", "computer vision",
+        "neural networks", "generative ai", "large language models",
+        "reinforcement learning", "supervised learning",
+        "unsupervised learning", "tensorflow", "pytorch",
+        "scikit-learn", "opencv", "keras", "hugging face",
+        "transformers", "prompt engineering", "model training",
+        "model evaluation", "feature engineering", "data preprocessing"
+    ],
+
+    "Data Science and Analytics": [
+        "data science", "data analysis", "data analytics",
+        "data visualization", "data mining", "big data",
+        "statistics", "probability", "pandas", "numpy",
+        "matplotlib", "seaborn", "excel", "advanced excel",
+        "power bi", "tableau", "sql", "mysql", "postgresql",
+        "mongodb", "sqlite", "data cleaning", "etl",
+        "business intelligence", "power query", "dax"
+    ],
+
+    "Web and Application Development": [
+        "html", "css", "bootstrap", "tailwind css", "react",
+        "angular", "vue.js", "node.js", "express.js",
+        "flask", "django", "fastapi", "spring boot",
+        "next.js", "jquery", "json", "xml",
+        "responsive web design", "frontend development",
+        "backend development", "full stack development",
+        "android development", "ios development",
+        "flutter", "react native"
+    ],
+
+    "Mechanical Engineering": [
+        "autocad", "solidworks", "catia", "creo",
+        "ansys", "fusion 360", "siemens nx", "solid edge",
+        "computer aided design", "computer aided manufacturing",
+        "cad", "cam", "cnc", "finite element analysis",
+        "thermodynamics", "fluid mechanics", "heat transfer",
+        "manufacturing processes", "machine design",
+        "engineering drawing", "strength of materials",
+        "mechanics of materials", "mechanical vibrations",
+        "industrial engineering", "quality control",
+        "geometric dimensioning and tolerancing",
+        "3d modelling", "additive manufacturing",
+        "automobile engineering", "internal combustion engines",
+        "robotic manufacturing"
+    ],
+
+    "Electrical Engineering": [
+        "electrical machines", "power systems",
+        "power electronics", "electrical circuits",
+        "circuit analysis", "control systems",
+        "electrical engineering", "electrical wiring",
+        "electrical design", "electrical maintenance",
+        "power generation", "power transmission",
+        "power distribution", "transformers",
+        "electric motors", "induction motors",
+        "synchronous machines", "switchgear",
+        "protection systems", "plc", "scada",
+        "etap", "pscad", "simulink", "electrical simulation",
+        "renewable energy", "solar energy", "wind energy",
+        "electric vehicles", "battery management systems"
+    ],
+
+    "Electronics and Communication Engineering": [
+        "embedded systems", "microcontrollers", "microprocessors",
+        "arduino", "raspberry pi", "esp32", "esp8266",
+        "digital electronics", "analog electronics",
+        "digital signal processing", "signal processing",
+        "vlsi", "verilog", "vhdl", "fpga",
+        "pcb design", "kicad", "proteus", "multisim",
+        "communication systems", "wireless communication",
+        "antenna design", "microwave engineering",
+        "semiconductor devices", "integrated circuits",
+        "electronic circuit design", "internet of things",
+        "iot", "sensors", "actuators", "bluetooth",
+        "zigbee", "uart", "spi", "i2c"
+    ],
+
+    "Civil Engineering": [
+        "autocad civil 3d", "staad pro", "etabs",
+        "revit", "primavera", "ms project",
+        "structural analysis", "structural design",
+        "concrete technology", "reinforced cement concrete",
+        "rcc design", "steel structure design",
+        "geotechnical engineering", "soil mechanics",
+        "surveying", "transportation engineering",
+        "highway engineering", "environmental engineering",
+        "water resources engineering", "hydraulics",
+        "building information modelling",
+        "bim", "quantity surveying",
+        "construction management", "estimation and costing",
+        "building materials", "foundation engineering"
+    ],
+
+    "Robotics and Automation": [
+        "robotics", "robotic engineering", "robot kinematics",
+        "robot dynamics", "robot operating system",
+        "ros", "ros 2", "slam", "path planning",
+        "motion planning", "robot simulation", "gazebo",
+        "moveit", "industrial automation",
+        "process automation", "robotic process automation",
+        "rpa", "autonomous systems", "autonomous navigation",
+        "sensor fusion", "machine vision",
+        "human robot interaction", "actuator control",
+        "robot programming", "robotic arms"
+    ],
+
+    "Cloud, DevOps and Cybersecurity": [
+        "aws", "amazon web services", "microsoft azure",
+        "google cloud", "docker", "kubernetes",
+        "jenkins", "git", "github", "gitlab",
+        "ci/cd", "devops", "cloud security",
+        "network security", "penetration testing",
+        "vulnerability assessment", "cryptography",
+        "firewalls", "ethical hacking", "owasp",
+        "version control"
+    ],
+
+    "General Professional Skills": [
+        "communication", "teamwork", "leadership",
+        "problem solving", "critical thinking",
+        "project management", "time management",
+        "analytical thinking", "decision making",
+        "adaptability", "collaboration", "agile",
+        "scrum", "technical documentation",
+        "presentation skills", "research",
+        "management", "planning"
+    ]
+}
+
+# Convert categorized database into the flat list
+# expected by the existing project functions.
+
+SKILLS_DATABASE = list(dict.fromkeys(
+    skill
+    for category in SKILL_CATEGORIES.values()
+    for skill in category
+))
+
+
+# =====================================================
+# SKILL ALIASES
+# Different names mapped to one standard skill
+# =====================================================
+
+SKILL_ALIASES = {
+    "ml": "machine learning",
+    "ai": "artificial intelligence",
+    "nlp": "natural language processing",
+    "dl": "deep learning",
+    "js": "javascript",
+    "ts": "typescript",
+    "oops": "object oriented programming",
+    "dsa": "algorithms",
+    "dbms": "dbms",
+    "iot": "internet of things",
+    "ros": "robot operating system",
+    "golang": "go",
+    "rpa": "robotic process automation",
+    "bim": "building information modelling",
+    "cad": "cad",
+    "cam": "cam",
+    "plc": "plc",
+    "vlsi": "vlsi",
+    "eda": "electronic circuit design",
+    "rcc": "reinforced cement concrete",
+    "fe analysis": "finite element analysis",
+    "ansys workbench": "ansys",
+    "powerbi": "power bi",
+    "nodejs": "node.js",
+    "reactjs": "react",
+    "postgres": "postgresql",
+    "tf": "tensorflow",
+    "pytorch framework": "pytorch"
+}
+
+
+# =====================================================
+# IMPROVED SKILL EXTRACTION
+# =====================================================
 
 def extract_skills(text):
+
     text = text.lower()
     found_skills = []
 
+    # Search standard skill names
     for skill in SKILLS_DATABASE:
-        pattern = r"(?<![a-z0-9])" + re.escape(skill) + r"(?![a-z0-9])"
+
+        # Special handling for short programming languages.
+        if skill == "c":
+            pattern = r"(?<![a-z0-9])c(?![a-z0-9+#])"
+
+        elif skill == "go":
+            # Avoid matching the ordinary English word "go".
+            pattern = r"(?<![a-z0-9])(?:golang|go programming|go language)(?![a-z0-9])"
+
+        elif skill == "r":
+            # Avoid matching the ordinary letter "r".
+            pattern = r"(?<![a-z0-9])r programming(?![a-z0-9])"
+
+        else:
+            pattern = (
+                r"(?<![a-z0-9])"
+                + re.escape(skill)
+                + r"(?![a-z0-9])"
+            )
 
         if re.search(pattern, text):
             found_skills.append(skill)
+
+    # Search aliases and convert them to standard names
+    for alias, standard_skill in SKILL_ALIASES.items():
+
+        pattern = (
+            r"(?<![a-z0-9])"
+            + re.escape(alias)
+            + r"(?![a-z0-9])"
+        )
+
+        if re.search(pattern, text):
+            if standard_skill not in found_skills:
+                found_skills.append(standard_skill)
 
     return found_skills
 

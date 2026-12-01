@@ -78,17 +78,29 @@
 
     </section>
 
-    <section class="result-card">
+   
+<!-- SKILLS IDENTIFIED IN RESUME -->
+
+<section class="result-grid">
+
+    <div class="result-card identified-skills-card">
+
         <h2>Skills Identified in Resume</h2>
 
-        {% for skill in resume_skills %}
-            <span class="skill-tag blue">
-                {{ skill }}
-            </span>
-        {% else %}
-            <p>No recognized skills found.</p>
-        {% endfor %}
-    </section>
+        <div class="skills-container">
+
+            {% for skill in resume_skills %}
+                {{ skill | title }}{% if not loop.last %}, {% endif %}
+            {% else %}
+                <p>No recognized skills found.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
 
     <section class="result-card">
         <h2>Resume Section Analysis</h2>

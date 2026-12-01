@@ -670,3 +670,18 @@ footer {
 
     box-shadow: 0 8px 22px rgba(90, 65, 240, 0.35);
 }
+
+
+/* IDENTIFIED SKILLS CARD */
+
+.identified-skills-card {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.identified-skills-card .skills-container {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #ffffff;
+}
